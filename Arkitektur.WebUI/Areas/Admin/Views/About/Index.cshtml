@@ -1,0 +1,67 @@
+﻿
+
+@model List<ResultAboutDto>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Hakkımızda</h1>
+@{
+    int count = 0;
+}
+<table class="table table-bordered table-hover">
+
+    <tr>
+        <th scope="col">#</th>
+        <th colspan="2">Proje Başlığı</th>
+        <th>Açıklama</th>
+        <th>Sektöre Giriş Yılı</th>
+      
+        <th>İşlemler</th>
+
+       
+    </tr>
+
+    @foreach (var category in Model)
+    {
+        count++;
+        <tr>
+            <th>@count</th>
+            <td colspan="2"><img src="@category.ImageUrl" style="height:75px;width:75px" />@category.Title</td>
+            <td>@category.Description</td>
+            <td>@category.StartYear</td>
+
+            <td>
+                <a href="/Admin/About/UpdateAbout/@category.Id" class="btn btn-outline-info"><i class="fa fa-edit"></i>Güncelle</a>
+                <button onclick="deleteAbout(@category.Id)" class="btn btn-outline-danger"><i class="fa fa-trash"></i>Sil</button>
+            </td>
+        </tr>
+    }
+
+</table>
+<a asp-action="CreateAbout" asp-controller="About" asp-area="Admin" class="btn btn-outline-primary"><i class="fa fa-plus-circle"></i>Yeni Hakkımızda Oluştur</a>
+
+<script>
+    function deleteAbout(id){
+            Swal.fire({
+      title: "Silmek istediğinize emin misiniz?",
+      text: "Bu işlemi geri alamazsınız!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Evet,sil!"
+      cancelButtonText="İptal"
+    }).then((result) => {
+      if (result.isConfirmed) {
+
+
+          window.location.href="/Admin/About/DeleteAbout/" + id;
+
+
+      }
+    });
+    }
+</script>
+

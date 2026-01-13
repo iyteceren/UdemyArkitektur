@@ -1,0 +1,18 @@
+﻿
+
+using Arkitektur.Business.Base;
+using Arkitektur.Business.DTOS.AboutDtos;
+using Arkitektur.Business.DTOS.ChooseDtos;
+
+namespace Arkitektur.Business.Services.ChooseServices
+{
+    public interface IChooseService
+    {
+        Task<BaseResult<List<ResultChooseDto>>> GetAllAsync();
+        Task<BaseResult<ResultChooseDto>> GetByIdAsync(int id);
+
+        Task<BaseResult<object>> CreateAsync(CreateChooseDto chooseDto);
+        Task<BaseResult<object>> UpdateAsync(UpdateChooseDto chooseDto);
+        Task<BaseResult<object>> DeleteAsync(int id);
+    }
+}

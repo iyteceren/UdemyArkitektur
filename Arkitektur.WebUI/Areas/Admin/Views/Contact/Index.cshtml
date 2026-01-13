@@ -1,0 +1,66 @@
+﻿
+@model List<ResultContactDto>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>İletişim</h1>
+
+@{
+    int count = 0;
+}
+<table class="table table-bordered table-hover">
+
+    <tr>
+        <th scope="col">#</th>
+        <th scope="col">Adres</th>
+        <th scope="col">Telefon Numarası</th>
+        <th scope="col">Email</th>
+        <th scope="col">Harita Url</th>
+      
+        <th scope="col">İşlemler</th>
+    </tr>
+
+    @foreach (var Choose in Model)
+    {
+        count++;
+        <tr>
+            <th scope="row">@count</th>
+            <td>@Choose.Address</td>
+            <td>@Choose.PhoneNumber</td>
+            <td>@Choose.Email</td>
+            <td><a href="@Choose.MapUrl" target="_blank">Harita Url</a></td>
+
+            <td>
+                <a title="Güncelle" href="/Admin/Choose/UpdateChoose/@Choose.Id" class="btn btn-outline-info"><i class="fa fa-edit"></i>Düzenle</a>
+                <button title="Sil" onclick="deleteChoose(@Choose.Id)" class="btn btn-outline-danger"><i class="fa fa-trash"></i>Sil</button>
+            </td>
+        </tr>
+    }
+
+</table>
+<a asp-action="CreateChoose" asp-controller="Choose" asp-area="Admin" class="btn btn-outline-primary"><i class="fa fa-plus-circle"></i>Yeni Neden Biz alanı Oluştur</a>
+
+<script>
+    function deleteChoose(id){
+            Swal.fire({
+      title: "Silmek istediğinize emin misiniz?",
+      text: "Bu işlemi geri alamazsınız!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Evet,sil!"
+      cancelButtonText="İptal"
+    }).then((result) => {
+      if (result.isConfirmed) {
+
+
+          window.location.href="/Admin/Choose/DeleteChoose/" + id;
+
+
+      }
+    });
+    }
+</script>

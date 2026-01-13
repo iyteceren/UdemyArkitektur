@@ -1,0 +1,31 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+@await Component.InvokeAsync("_UILayoutHead")
+
+<body>
+   
+    @await Component.InvokeAsync("_UILayoutSpinner")
+   
+    @await Component.InvokeAsync("_UILayoutTopbar")
+   
+    @await Component.InvokeAsync("_UILayoutNavbar")
+   
+    @RenderBody()
+    <!-- Footer Start -->
+    @await Component.InvokeAsync("_UILayoutFooter")
+    <!-- Footer End -->
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    @await Component.InvokeAsync("_UILayoutScripts")
+</body>
+
+</html>
